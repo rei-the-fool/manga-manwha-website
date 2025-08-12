@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManhwaVerse | Upload & Read Translated Manhwa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8a2be2;
+            --secondary: #ff6b6b;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #f0f0f0;
+            --gray: #2a2a2a;
+            --accent: #00c6ff;
+            --card-bg: rgba(30, 30, 40, 0.8);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Particle background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Header styling */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--primary);
+        }
+
+        .logo {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(45deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* Features */
+        .features {
+            padding: 6rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            width: 300px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.2);
+            border-color: var(--primary);
+        }
+
+        .feature-card i {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #bbb;
+            line-height: 1.6;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: rgba(20, 20, 30, 0.8);
+            margin: 5rem auto;
+            padding: 4rem;
+            border-radius: 20px;
+            max-width: 900px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .upload-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-section p {
+            color: #bbb;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .upload-area {
+            border: 3px dashed var(--primary);
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            margin: 2rem auto;
+            background: rgba(138, 43, 226, 0.05);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-area:hover {
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        .upload-area i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-area h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area p {
+            color: #aaa;
+        }
+
+        /* Library Section */
+        .library {
+            padding: 5rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+        }
+
+        .manhwa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .manhwa-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(138, 43, 226, 0.1);
+        }
+
+        .manhwa-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary);
+        }
+
+        .manhwa-cover {
+            height: 300px;
+            background: linear-gradient(45deg, #3a1c71, #d76d77, #ffaf7b);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .manhwa-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .manhwa-info {
+            padding: 1.2rem;
+        }
+
+        .manhwa-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .manhwa-info .chapter {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .manhwa-info .rating {
+            color: gold;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .manhwa-info .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .manhwa-info .tag {
+            background: rgba(138, 43, 226, 0.2);
+            color: var(--primary);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5% 2rem;
+            background: rgba(5, 5, 10, 0.9);
+            margin-top: 5rem;
+            border-top: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .upload-section {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .feature-card {
+                width: 100%;
+            }
+            
+            .upload-area {
+                padding: 1.5rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+    
+    <header>
+        <div class="logo">
+            <i class="fas fa-book-open"></i>
+            ManhwaVerse
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#"><i class="fas fa-book"></i> Library</a></li>
+                <li><a href="#"><i class="fas fa-upload"></i> Upload</a></li>
+                <li><a href="#"><i class="fas fa-users"></i> Community</a></li>
+            </ul>
+        </nav>
+        <div class="user-actions">
+            <button class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</button>
+            <button class="btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Read & Share <span>Translated Manhwa</span></h1>
+            <p>Upload your translated manhwa, discover new series, and join a community of passionate readers. All in one place, completely free.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn"><i class="fas fa-book-reader"></i> Start Reading</a>
+                <a href="#" class="btn btn-outline"><i class="fas fa-cloud-upload-alt"></i> Upload Manhwa</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="features">
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Lightning Fast</h3>
+            <p>Upload and read manhwa instantly with our optimized platform. No waiting, no buffering.</p>
+        </div>
+        
+        <div class="feature-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Mobile Friendly</h3>
+            <p>Enjoy your favorite manhwa on any device. Perfect vertical scrolling for webtoons.</p>
+        </div>
+        
+        <div class="feature-card">
+            <i class="fas fa-language"></i>
+            <h3>Multi-Language</h3>
+            <p>Supports translations in English, Spanish, French, and more. Contribute your own translations.</p>
+        </div>
+    </section>
+    
+    <section class="upload-section">
+        <h2>Upload Your Translated Manhwa</h2>
+        <p>Share your translations with the community. Our platform makes it easy to upload chapters and manage your series.</p>
+        
+        <div class="upload-area">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <h3>Drag & Drop Files Here</h3>
+            <p>Supported formats: JPG, PNG, PDF, ZIP</p>
+            <p class="small">or</p>
+            <button class="btn"><i class="fas fa-folder-open"></i> Browse Files</button>
+        </div>
+        
+        <div class="upload-details">
+            <div class="detail-item">
+                <i class="fas fa-sync-alt"></i>
+                <span>Automatic Chapter Organization</span>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Cloud Storage</span>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Track Your Readership</span>
+            </div>
+        </div>
+    </section>
+    
+    <section class="library">
+        <div class="section-header">
+            <h2>Popular Manhwa</h2>
+            <a href="#" class="btn btn-outline"><i class="fas fa-book"></i> View All</a>
+        </div>
+        
+        <div class="manhwa-grid">
+            <!-- Manhwa Card 1 -->
+            <div class="manhwa-card">
+                <div class="manhwa-cover">
+                    <div class="badge">New</div>
+                </div>
+                <div class="manhwa-info">
+                    <h3>Solo Leveling</h3>
+                    <div class="chapter">Chapter 178</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        4.7
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Action</span>
+                        <span class="tag">Fantasy</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Manhwa Card 2 -->
+            <div class="manhwa-card">
+                <div class="manhwa-cover" style="background:linear-gradient(45deg, #1a2a6c, #b21f1f, #fdbb2d);"></div>
+                <div class="manhwa-info">
+                    <h3>The Beginning After The End</h3>
+                    <div class="chapter">Chapter 156</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        4.9
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Isekai</span>
+                        <span class="tag">Adventure</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Manhwa Card 3 -->
+            <div class="manhwa-card">
+                <div class="manhwa-cover" style="background:linear-gradient(45deg, #1d976c, #93f9b9);"></div>
+                <div class="manhwa-info">
+                    <h3>Omniscient Reader</h3>
+                    <div class="chapter">Chapter 112</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        4.3
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Apocalypse</span>
+                        <span class="tag">Thriller</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Manhwa Card 4 -->
+            <div class="manhwa-card">
+                <div class="manhwa-cover" style="background:linear-gradient(45deg, #3a1c71, #d76d77, #ffaf7b);"></div>
+                <div class="manhwa-info">
+                    <h3>Tower of God</h3>
+                    <div class="chapter">Chapter 543</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        4.6
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Fantasy</span>
+                        <span class="tag">Drama</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>ManhwaVerse</h3>
+                <p>Your ultimate destination for translated manhwa. Read, upload, and share with a global community of manhwa enthusiasts.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Popular Manhwa</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> New Releases</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Upload Guidelines</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Community</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> DMCA</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Copyright</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 ManhwaVerse. All rights reserved. This is a fan-made platform for entertainment purposes only.</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles.js
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 60, density: { enable: true, value_area: 800 } },
+                color: { value: "#8a2be2" },
+                shape: { type: "circle" },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#8a2be2",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1.5,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            },
+            retina_detect: true
+        });
+        
+        // Upload area hover effect
+        const uploadArea = document.querySelector('.upload-area');
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = 'rgba(138, 43, 226, 0.15)';
+            uploadArea.style.borderColor = '#ff6b6b';
+        });
+        
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.style.background = 'rgba(138, 43, 226, 0.05)';
+            uploadArea.style.borderColor = 'var(--primary)';
+        });
+        
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.style.background = 'rgba(138, 43, 226, 0.05)';
+            uploadArea.style.borderColor = 'var(--primary)';
+            
+            // Handle file upload
+            const files = e.dataTransfer.files;
+            if(files.length > 0) {
+                alert(`Successfully selected ${files.length} file(s) for upload!`);
+                // In a real app, you would process the upload here
+            }
+        });
+        
+        // Simulate file selection
+        document.querySelector('.upload-area .btn').addEventListener('click', () => {
+            alert('File browser opened! Select your manhwa files to upload.');
+        });
+    </script>
+</body>
+</html>
